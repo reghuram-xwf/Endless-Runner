@@ -17,6 +17,7 @@ public class Coin : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         collectedCoin = true;
+        StatControl.coinCount += 1;
         this.gameObject.GetComponent<Animator>().Play("Shrink");
         StartCoroutine(DeleteCoin());
     }
