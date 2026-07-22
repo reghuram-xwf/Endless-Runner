@@ -4,6 +4,7 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     [SerializeField] bool collectedCoin = false;
+    [SerializeField] AudioSource coinDing;
 
     void Update()
     {
@@ -18,6 +19,7 @@ public class Coin : MonoBehaviour
     {
         collectedCoin = true;
         StatControl.coinCount += 1;
+        coinDing.Play();
         this.gameObject.GetComponent<Animator>().Play("Shrink");
         StartCoroutine(DeleteCoin());
     }
